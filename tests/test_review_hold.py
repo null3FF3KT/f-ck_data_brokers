@@ -4,6 +4,7 @@ notice for a reply that refuses nothing waits on the send page instead of going 
 import io
 import os
 from contextlib import redirect_stdout
+from pathlib import Path
 from unittest import mock
 
 from fuck_data_brokers import commands, pages, records, replies, tracker
@@ -42,7 +43,7 @@ class ReviewHoldTests(FdbCase):
         self.assertIn('approve ' + request['ref'], result['meaning'])
         self.assertEqual(list(records.for_review(self.state)), [request['ref'] + ':answer-wants_details'])
         self.assertEqual(self.sent(), [])  # nothing goes on its own, whoever sends
-        page = open(pages.write_send_page(self.state), encoding='utf-8').read()
+        page = Path(pages.write_send_page(self.state)).read_text(encoding='utf-8')
         self.assertIn('Held for you to read first', page)
         self.assertEqual(records.approve(self.state, [request['ref']]), [request['ref'] + ':answer-wants_details'])
         self.assertEqual(records.for_review(self.state), {})

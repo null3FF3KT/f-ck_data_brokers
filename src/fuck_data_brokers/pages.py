@@ -6,7 +6,7 @@ import html
 import json
 import urllib.parse
 
-from . import formcheck, person, records, regions, storage
+from . import formcheck, person, records, regions, stages, storage
 from .shapes import State
 
 
@@ -46,11 +46,13 @@ def write_send_page(state: State, batch: bool = False) -> str:
     follow_ups = [item['ref'] for item in items if item['label'] != 'request']
     for item in items:
         to, subject, body = item['to'], item['subject'], item['body']
+        # A held answer needs you; a final notice is an escalation; anything else here is ready to send.
+        here = 'needs_you' if item.get('review') else 'escalated' if item['label'] == 'final-notice' else 'to_send'
         # A follow-up held because the reply may say something else (records.hold): the reason first, before any button.
         review = ('<p><strong>Held for you to read first:</strong> ' + e(item['review']) + '. Read their reply. If this answer fits, send it here or run '
                   '<code>approve ' + e(item['ref']) + '</code>; if not, run <code>skip ' + e(item['ref']) + '</code>.</p>') if item.get('review') else ''
         if state.get('simplelogin'):
-            cards.append('<section><h2>' + e(item['broker']) + ' <small>' + e(item['ref']) + '</small></h2>'
+            cards.append('<section><h2>' + stages.badge(here) + e(item['broker']) + ' <small>' + e(item['ref']) + '</small></h2>'
                          + review + '<p>Use <code>send</code> for SimpleLogin. Opening a draft manually sends directly to the broker.</p>'
                          '<p>' + e(subject) + '</p><pre>' + e(body) + '</pre></section>')
             continue
@@ -61,7 +63,7 @@ def write_send_page(state: State, batch: bool = False) -> str:
         kind = '' if item['label'] == 'request' else ' <small>' + e(records.mail_label(item['label'])) + '</small>'
         # Several emails for one request: REF:LABEL is what sent and skip take for this one.
         name = item['ref'] + (':' + item['label'] if follow_ups.count(item['ref']) > 1 and item['label'] != 'request' else '')
-        cards.append('<section><h2>' + e(item['broker']) + ' <small>' + e(name) + '</small>' + kind + '</h2>'
+        cards.append('<section><h2>' + stages.badge(here) + e(item['broker']) + ' <small>' + e(name) + '</small>' + kind + '</h2>'
                      + review + own + '<p><a class="go" href="' + e(link) + '">Open in my mail app</a> '
                      '<a class="go" href="' + e(gmail_link(to, subject, body)) + '" target="_blank" rel="noopener">Open in Gmail</a></p>'
                      + ('<p><strong>This letter is too long for some mail apps to open in one go.</strong> If it opens empty, press Copy letter and paste it in.</p>' if paste else '') +
@@ -82,7 +84,8 @@ def write_send_page(state: State, batch: bool = False) -> str:
 PAGE = ('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>'
         '<style>html{background:#fff;color-scheme:light}body{background:#fff;color:#000;font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}section{border-top:2px solid #000;padding:1rem 0}'
         'pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem}small{font-weight:400;color:#555}.go,button{display:inline-block;margin:.2rem .3rem .2rem 0;padding:.5rem .8rem;'
-        'border:2px solid #000;background:#fff;color:#000;text-decoration:none;font:inherit;cursor:pointer}.go{background:#000;color:#fff}</style><h1>%d %s</h1><p>%s</p>%s')
+        'border:2px solid #000;background:#fff;color:#000;text-decoration:none;font:inherit;cursor:pointer}.go{background:#000;color:#fff}'
+        '.stage{display:inline-block;margin-right:.4rem;padding:.05rem .55rem;border-radius:1rem;font-size:.8em;font-weight:600;white-space:nowrap;vertical-align:middle}</style><h1>%d %s</h1><p>%s</p>%s')
 
 
 def write_page(name: str, title: str, heading: str, intro: str, cards: list[str], extra: str = '') -> str:
@@ -187,7 +190,7 @@ def write_forms_page(state: State, batch: bool = False) -> str:
         kind = ' <small>reminder</small>' if request.get('reminded') else ''
         note, hold = formcheck.saved_check(state, request)
         if hold:
-            cards.append('<section><h2>' + e(broker['name']) + ' <small>' + e(request['ref']) + '</small>' + kind + '</h2>'
+            cards.append('<section><h2>' + stages.badge('needs_you') + e(broker['name']) + ' <small>' + e(request['ref']) + '</small>' + kind + '</h2>'
                          '<p>' + e(note) + '</p><p><a href="' + e(formcheck.request_form(state, request)) +
                          '" target="_blank" rel="noopener noreferrer">Inspect the page</a></p></section>')
             continue
@@ -206,7 +209,7 @@ def write_forms_page(state: State, batch: bool = False) -> str:
             fields = ('<button data-copy="' + e(profile['name']) + '">Copy name</button> '
                       + ''.join('<button data-copy="' + e(address) + '">Copy ' + 'other ' * bool(n) + 'email</button> ' for n, address in enumerate(person.lookup_emails(profile)))
                       + ('' if broker.get('regional') else location_buttons) + ('<button data-copy="' + e(phone) + '">Copy phone</button> ' if phone else ''))
-        cards.append('<section><h2>' + e(broker['name']) + ' <small>' + e(request['ref']) + '</small>' + kind + '</h2>'
+        cards.append('<section><h2>' + stages.badge('needs_you') + e(broker['name']) + ' <small>' + e(request['ref']) + '</small>' + kind + '</h2>'
                      '<p><a class="go" href="' + e(formcheck.request_form(state, request)) + '" target="_blank" rel="noopener noreferrer">Open their form</a></p>'
                      + guidance + ('<p><b>What it asks:</b> ' + e(note) + '</p>' if note else '') + ('<p><b>It needs:</b> ' + e(needs) + '.</p>' if needs else '') +
                      '<p>Paste as needed: ' + fields + '<button data-copy="' + e(request['body']) + '">Copy request text</button></p>'
@@ -239,16 +242,19 @@ def write_status_page(state: State, hide: bool = False) -> str:
     browser instead of a terminal. With hide it carries no company, number or note, so it can be shared."""
     from . import tracker  # tracker imports this module
     e, rows = html.escape, tracker.listing(state, hide=hide, size=len(state['requests']) or 1)['rows']
-    totals = {}
+    totals, by_stage = {}, {}
     for row in rows:
         totals[row['state']] = totals.get(row['state'], 0) + 1
+        by_stage[row['stage']] = by_stage.get(row['stage'], 0) + 1
+    tint = lambda key: stages.STAGES[key][2]
     last = lambda ref: '' if hide else ((state['requests'][ref].get('log') or [''])[-1])
-    body = ''.join('<tr><td>' + e(r['company']) + ('<br><small>' + e(r['shared']) + '</small>' if r['shared'] and not hide else '')
+    body = ''.join('<tr style="box-shadow:inset 6px 0 ' + tint(r['stage']) + '"><td>' + stages.badge(r['stage']) + '</td><td>' + e(r['company']) + ('<br><small>' + e(r['shared']) + '</small>' if r['shared'] and not hide else '')
                    + '</td><td>' + e(r['state']) + '</td><td>' + e(r['sent'] or 'not sent') + '</td><td>' + e(r['theirs'])
                    + '</td><td><code>' + e(r['ref']) + '</code></td><td>' + e(last(r['ref'])) + '</td></tr>' for r in rows)
-    table = ('<p>' + ' · '.join(e(k) + ': ' + str(n) for k, n in sorted(totals.items(), key=lambda t: -t[1])) + '</p>'
+    table = ('<p>' + ''.join(stages.badge(key) + str(by_stage[key]) + ' ' for key in stages.STAGES if key in by_stage) + '</p>'
+             '<p><small>' + ' · '.join(e(k) + ': ' + str(n) for k, n in sorted(totals.items(), key=lambda t: -t[1])) + '</small></p>'
              '<p><input id="q" type="search" placeholder="Filter" aria-label="Filter the requests"></p>'
-             '<table><thead><tr><th>Company</th><th>Where it stands</th><th>Sent</th><th>Their number</th><th>Reference</th><th>Last note</th></tr></thead>'
+             '<table><thead><tr><th>Stage</th><th>Company</th><th>Where it stands</th><th>Sent</th><th>Their number</th><th>Reference</th><th>Last note</th></tr></thead>'
              '<tbody>' + body + '</tbody></table>'
              '<style>body{max-width:none}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:.3rem .5rem;border-bottom:1px solid #ccc}'
              'th{position:sticky;top:0;background:#fff}</style>' + FILTER_SCRIPT)

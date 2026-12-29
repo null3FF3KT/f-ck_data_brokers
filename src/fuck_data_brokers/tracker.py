@@ -7,7 +7,7 @@ import smtplib
 from collections.abc import Callable, Iterable
 from typing import Any
 
-from . import addresses, clock, cloudmail, company_groups, errors, formcheck, inbound, kinds, laws, mailsettings, outbound, pages, person, records, regions, replies, roster, simplelogin, storage, telecom, templates
+from . import addresses, clock, cloudmail, company_groups, errors, formcheck, inbound, kinds, laws, mailsettings, outbound, pages, person, records, regions, replies, roster, simplelogin, stages, storage, telecom, templates
 from .shapes import Broker, Profile, Request, State
 
 
@@ -548,7 +548,7 @@ def status(state: State) -> dict[str, Any]:
     shared_lines = [email + ' -> ' + ', '.join(names) for email, names in shared.items()]
     groups = company_groups.for_requests(state)
     return {'you': (state['profile'] or {}).get('name', ''), 'brokers_known': len(brokers), 'brokers_with_email': sum(1 for b in brokers.values() if b.get('email')),
-            'requests': len(state['requests']), 'by_state': dict(sorted(counts.items())),
+            'requests': len(state['requests']), 'by_stage': stages.counts(state), 'by_state': dict(sorted(counts.items())),
             'overdue': sum(1 for r in state['requests'].values() if regions.allowed(state, r) and waiting_for_reply(r) and r['due_at'] and r['due_at'] < clock.now() and not brokers.get(r['broker'], {}).get('left_out')),
             'work_contact_sellers': 'written to' if state.get('business') else 'not written to (run "business on" to change it)',
             'who_gets_letters': 'only brokers on a government registry (run "registered off" to change it)' if state.get('registered') else 'every broker on the list (run "registered on" for only those on a government registry)',
@@ -570,7 +570,7 @@ def listing(state: State, text: str = '', page: int = 1, hide: bool = False, siz
     chosen = [r for r in every if want in company(r).lower()]
     pages = max(1, -(-len(chosen) // size))
     page = min(max(1, int(page or 1)), pages)
-    shown = request_states(state)
+    shown, stage = request_states(state), stages.for_all(state)
     shared = {} if hide else shared_emails(state)
     groups = {} if hide else {key: group for group in company_groups.for_requests(state) for key in group['members']}
     rows = []
@@ -590,7 +590,7 @@ def listing(state: State, text: str = '', page: int = 1, hide: bool = False, siz
             else:
                 note = 'Same parent as %s (%s, as of %s)' % (names, parent, date)
             notes.append(note + '. Each request stays separate.')
-        rows.append({'ref': r['ref'], 'sent': clock.day(r['sent_at']) if r.get('sent_at') else '', 'state': shown[r['ref']],
+        rows.append({'ref': r['ref'], 'sent': clock.day(r['sent_at']) if r.get('sent_at') else '', 'state': shown[r['ref']], 'stage': stage[r['ref']],
                      'theirs': ('on record' if r.get('their_ref') else '') if hide else r.get('their_ref', ''),
                      'company': 'company ' + str(numbered[r['broker']]) if hide else company(r),
                      'shared': ' | '.join(notes)})

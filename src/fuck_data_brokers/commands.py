@@ -14,7 +14,7 @@ from pathlib import Path
 from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, Any, cast
 
-from . import VERSION, addresses, batch, cloudmail, coverage, errors, formcheck, inbound, kinds, laws, mailsettings, outbound, pages, person, prompts, records, regions, registry, replies, roster, storage, telecom, templates, tracker
+from . import VERSION, addresses, batch, cloudmail, coverage, errors, formcheck, inbound, kinds, laws, mailsettings, outbound, pages, person, prompts, records, regions, registry, replies, roster, stages, storage, telecom, templates, tracker
 from .shapes import Profile, State
 
 
@@ -871,10 +871,13 @@ def do_list(state: State, text: str = '', page: int = 1, hide: bool = False, the
     shown = tracker.listing(state, text, page, hide)
     if not shown['rows']:
         return print('No requests' + (' to a company whose name contains "' + text + '"' if text else ' yet. Run "letters" to write the first ones') + '.')
-    head = {'ref': 'reference', 'sent': 'sent', 'state': 'where it stands', 'theirs': 'their number', 'company': 'company', 'shared': ''}
-    rows = [head] + [dict(row, sent=row['sent'] or 'not sent') for row in shown['rows']]
-    width = {key: max(len(row[key]) for row in rows) for key in ('ref', 'sent', 'state', 'theirs')}
-    print(''.join('  ' + '  '.join(row[key].ljust(width[key]) for key in width) + '  ' + row['company'] + ('  ' + row['shared'] if row['shared'] else '') + '\n' for row in rows)
+    head = {'stage': 'stage', 'ref': 'reference', 'sent': 'sent', 'state': 'where it stands', 'theirs': 'their number', 'company': 'company', 'shared': ''}
+    rows = [head] + [dict(row, stage=stages.label(row['stage']), key=row['stage'], sent=row['sent'] or 'not sent') for row in shown['rows']]
+    width = {key: max(len(row[key]) for row in rows) for key in ('stage', 'ref', 'sent', 'state', 'theirs')}
+    # The stage comes first, in its colour where the terminal shows colour, so the eye finds what is yours to do.
+    line = lambda row: '  '.join(stages.coloured(row['key'], row[key].ljust(width[key])) if key == 'stage' and 'key' in row else row[key].ljust(width[key]) for key in width)
+    print(''.join('  ' + line(row) + '  ' + row['company'] + ('  ' + row['shared'] if row['shared'] else '') + '\n' for row in rows)
+          + ('By stage: ' + ', '.join(name + ' ' + str(number) for name, number in stages.counts(state).items()) + '.\n' if not text else '')
           + str(shown['requests']) + (' request.' if shown['requests'] == 1 else ' requests.') + (' Page ' + str(shown['page']) + ' of ' + str(shown['pages']) + '.' if shown['pages'] > 1 else '')
           + (' Next: list --page ' + str(shown['page'] + 1) + '.' if shown['page'] < shown['pages'] else '')
           + ('' if hide else ' Their number shows once a reply gives one; "list --theirs REF NUMBER" notes one by hand.'))
