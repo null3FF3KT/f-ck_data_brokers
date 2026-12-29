@@ -1,6 +1,7 @@
 """Shared by the tests: a made-up registry, a temporary home for every test, and a stand-in mail server."""
 
 import os
+import re
 import smtplib
 import tempfile
 import time
@@ -8,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from fuck_data_brokers import person, registry, roster, storage, tracker
+from fuck_data_brokers import person, regions, registry, roster, storage, tracker
 
 
 REGISTRY = (
@@ -21,23 +22,46 @@ REGISTRY = (
 )
 
 
+def reference_seconds():
+    """How long this machine takes for plain linear work the size of a stall test's replies: nine passes of a simple
+    pattern over 600 KB. It grows with a slower computer exactly as the replies' reading does."""
+    text = 'for more information ' * 30000
+    started = time.perf_counter()
+    for _ in range(9):
+        re.findall(r'\b\w+\b', text.lower())
+    return time.perf_counter() - started
+
+
+def timed_budget(minimum, runs):
+    """Seconds a test of linear regex work may take on this machine, with the least it gets on a fast one."""
+    return max(minimum, runs * reference_seconds())
+
+
 class FdbCase(unittest.TestCase):
-    """A temporary home for every test, with the shipped platform and reported-broker lists set aside."""
+    """A temporary home for every test, with the shipped platform, phone company and reported-broker lists set aside."""
 
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         env = mock.patch.dict(os.environ, {'FDB_HOME': self.folder.name})
         env.start()
         self.addCleanup(env.stop)
-        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PORT', 'FDB_SMTP_SSL', 'FDB_SMTP_PASS', 'FDB_SMTP_USER', 'FDB_IMAP_HOST', 'FDB_IMAP_FOLDERS'):
+        for key in ('FDB_SMTP_HOST', 'FDB_SMTP_PORT', 'FDB_SMTP_SSL', 'FDB_SMTP_PASS', 'FDB_SMTP_USER', 'FDB_IMAP_HOST', 'FDB_IMAP_FOLDERS',
+                    'FDB_SMTP_SECURITY', 'FDB_IMAP_PORT', 'FDB_IMAP_SECURITY', 'FDB_IMAP_SSL', 'FDB_IMAP_USER', 'FDB_IMAP_PASS', 'FDB_MAIL_CA_FILE', 'FDB_SIMPLELOGIN_API_KEY',
+                    'FDB_GRAPH_ACCESS_TOKEN', 'FDB_GMAIL_ACCESS_TOKEN', 'FDB_GMAIL_CLIENT_SECRET'):
             os.environ.pop(key, None)
+        # Nothing is downloaded. A test that does not stand in for the network itself is told the computer is offline, the
+        # way the tool is told when it really is; a test that needs an answer puts its own in place of this one.
+        offline = mock.patch('urllib.request.urlopen', side_effect=OSError('the tests do not use the network'))
+        offline.start()
+        self.addCleanup(offline.stop)
         self.state = storage.load()
         # The tests build their own lists; the platform file shipped with the tool is used only by the tests that say so.
         self.platforms, registry.APPS_LIST = registry.APPS_LIST, Path(self.folder.name, 'no-platforms.json')
         self.more, registry.MORE_LIST = registry.MORE_LIST, Path(self.folder.name, 'no-more.json')
+        self.telecom, registry.TEL_LIST = registry.TEL_LIST, Path(self.folder.name, 'no-telecom.json')
 
     def tearDown(self):
-        registry.APPS_LIST, registry.MORE_LIST = self.platforms, self.more
+        registry.APPS_LIST, registry.MORE_LIST, registry.TEL_LIST = self.platforms, self.more, self.telecom
         self.folder.cleanup()
 
     def person(self, place='california'):
@@ -46,6 +70,8 @@ class FdbCase(unittest.TestCase):
 
     def sent_request(self, place='california'):
         self.person(place)
+        if place in regions.PLACES:
+            roster.business(self.state, True)
         request = tracker.prepare(self.state, 1)[0]
         tracker.mark_sent(self.state, [request['ref']])
         return request

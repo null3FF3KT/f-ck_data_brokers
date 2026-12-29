@@ -1,10 +1,12 @@
 """The agent that animates on the first interactive launch."""
 
+from __future__ import annotations
+
 import os
 import sys
 import time
 
-from . import prompts, storage
+from . import errors, prompts, storage
 
 
 # Compressed 105 x 120 luminance samples of the side-profile icon.
@@ -95,7 +97,7 @@ AGENT_GREENS = ('122418', '1a3421', '22452b', '305a37', '406e43', '51834e',
                 '65965c', '7ba96c', '92bb7e', 'aacc93', 'c2dfa9', 'def3c8')
 
 
-def show_first_run_agent():
+def show_first_run_agent() -> None:
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
         return
     try:
@@ -104,7 +106,7 @@ def show_first_run_agent():
         if (directory / 'state.json').exists():
             return
         (directory / 'intro-seen').touch(exist_ok=False)
-    except (OSError, UnicodeEncodeError):
+    except (errors.Oops, OSError, UnicodeEncodeError):
         return
 
     import base64

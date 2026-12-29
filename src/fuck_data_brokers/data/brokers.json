@@ -413,14 +413,6 @@
    "source": "platform, read on its own pages",
    "website": "https://venmo.com"
   },
-  "app-verizon": {
-   "email": "",
-   "export_url": "https://www.verizon.com/privacy/your-data",
-   "name": "Verizon",
-   "rights_url": "https://www.verizon.com/privacy/your-data",
-   "source": "platform, read on its own pages",
-   "website": "https://www.verizon.com"
-  },
   "app-walgreens": {
    "email": "",
    "name": "Walgreens",
@@ -4860,6 +4852,16 @@
    "source": "reported, with evidence",
    "website": "https://1819.is"
   },
+  "more-192-com": {
+   "email": "feedback@192.com",
+   "name": "192.com Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.192.com/c01/new-request/",
+   "source": "reported, with evidence",
+   "website": "https://www.192.com"
+  },
   "more-acxiom": {
    "email": "ukconsumerservices@acxiom.com",
    "name": "Acxiom Limited",
@@ -4881,17 +4883,57 @@
    "source": "reported, with evidence",
    "website": "https://www.acxiom.de"
   },
+  "more-address-base-kg": {
+   "business": true,
+   "email": "datenschutz@address-base.de",
+   "language": "de",
+   "name": "Address-Base GmbH & Co. KG",
+   "only": [
+    "eu",
+    "switzerland"
+   ],
+   "rights_url": "https://www.address-base.de/Privatsphaere-und-Datenschutz:_:2.html",
+   "source": "reported, with evidence",
+   "website": "https://www.address-base.de"
+  },
   "more-address-scoop": {
    "email": "support@addressscoop.com",
    "name": "Address Scoop",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.addressscoop.com/opt-out/",
    "source": "reported, with evidence",
    "website": "https://www.addressscoop.com"
+  },
+  "more-addresspoint-ab": {
+   "email": "dpo@adressandring.se",
+   "name": "AddressPoint AB",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.adressandring.se/publicfiles/integritetspolicy.pdf",
+   "source": "reported, with evidence",
+   "website": "https://www.adressandring.se/"
   },
   "more-addressvitt-s-r-l": {
    "email": "dpo@addressvitt.com",
@@ -4902,6 +4944,17 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.addressvitt.it"
+  },
+  "more-adpublisher-ag": {
+   "email": "datenschutz@adpublisher.com",
+   "language": "de",
+   "name": "adpublisher AG",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.adpublisher.com/",
+   "source": "reported, with evidence",
+   "website": "https://www.adpublisher.com"
   },
   "more-adress-se": {
    "email": "offert@adress.se",
@@ -4916,6 +4969,7 @@
   "more-adresskontor": {
    "business": true,
    "email": "office@adresskontor.de",
+   "language": "de",
    "name": "Adresskontor GmbH",
    "only": [
     "eu"
@@ -4949,9 +5003,27 @@
    "name": "Aged Solar Leads",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
+   "request_subject": "Privacy Rights Request",
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://agedsolarleads.com"
@@ -4966,42 +5038,96 @@
    "source": "reported, with evidence",
    "website": "https://aimon.it"
   },
+  "more-allpeople": {
+   "business": true,
+   "email": "",
+   "name": "AllPeople",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://allpeople.com/removal",
+   "source": "reported, with evidence",
+   "website": "https://allpeople.com"
+  },
   "more-alumni-us": {
    "email": "",
    "name": "Alumni US",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://alumnius.net/opt-out",
    "source": "reported, with evidence",
    "website": "https://alumnius.net"
   },
   "more-amazinghiring": {
-   "email": "dpo@amazinghiring.com",
+   "email": "",
    "name": "AmazingHiring, Inc.",
    "rights_url": "https://amazinghiring.com/gdpr-form",
    "source": "reported, with evidence",
    "website": "https://amazinghiring.com"
-  },
-  "more-arnold-demmerer-partner": {
-   "email": "buchholtz@arnold-demmerer.de",
-   "name": "Arnold, Demmerer & Partner GmbH",
-   "only": [
-    "eu"
-   ],
-   "rights_url": "",
-   "source": "reported, with evidence",
-   "website": "https://zielgruppenmarketing.de"
   },
   "more-arre-st": {
    "email": "",
    "name": "arre.st",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://arre.st/Contact/",
    "source": "reported, with evidence",
@@ -5047,8 +5173,19 @@
    "source": "reported, with evidence",
    "website": "https://www.avanci.fr"
   },
+  "more-axesor-axesor-conocer-para-decidir-s-a-u": {
+   "email": "dpospain@experian.com",
+   "name": "Axesor (Axesor Conocer para Decidir, S.A.U.)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.axesor.es/politica-seguridad-privacidad.aspx",
+   "source": "reported, with evidence",
+   "website": "https://www.axesor.es"
+  },
   "more-az-direct": {
    "email": "datenschutz@az-direct.com",
+   "language": "de",
    "name": "AZ Direct GmbH",
    "only": [
     "eu"
@@ -5069,6 +5206,7 @@
   },
   "more-az-direct-sterreich": {
    "email": "datenschutz@bertelsmann.at",
+   "language": "de",
    "name": "AZ Direct Österreich GmbH",
    "only": [
     "eu"
@@ -5077,9 +5215,21 @@
    "source": "reported, with evidence",
    "website": "https://at.az-direct.com"
   },
+  "more-b2b-datamart": {
+   "business": true,
+   "email": "info@b2bdata.co.in",
+   "name": "B2B DataMart",
+   "only": [
+    "india"
+   ],
+   "rights_url": "https://b2bdata.co.in/data-removal",
+   "source": "reported, with evidence",
+   "website": "https://b2bdata.co.in"
+  },
   "more-b2b-datenbank-de": {
    "business": true,
-   "email": "connect@b2b-datenbank.de",
+   "email": "datenschutz@b2b-datenbank.de",
+   "language": "de",
    "name": "B2B-Datenbank.de",
    "only": [
     "eu"
@@ -5088,13 +5238,41 @@
    "source": "reported, with evidence",
    "website": "https://www.b2b-datenbank.de"
   },
+  "more-b2bhint": {
+   "business": true,
+   "email": "",
+   "name": "B2BHint",
+   "only": [
+    "mexico"
+   ],
+   "rights_url": "https://b2bhint.com/es/contact-us",
+   "source": "reported, with evidence",
+   "website": "https://b2bhint.com/es/data-sources/mexico--155"
+  },
   "more-batchdata-entree": {
    "email": "",
    "name": "BatchData (Entree, LLC)",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://batchdata.io/your-privacy-choices",
    "source": "reported, with evidence",
@@ -5105,15 +5283,34 @@
    "name": "BayParcels.com",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://bayparcels.com/redact",
    "source": "reported, with evidence",
    "website": "https://bayparcels.com"
   },
   "more-bedirect-kg": {
+   "business": true,
    "email": "datenschutz@bedirect.de",
+   "language": "de",
    "name": "beDirect GmbH & Co. KG",
    "only": [
     "eu"
@@ -5143,7 +5340,8 @@
    "website": "https://bigdatacorp.com.br"
   },
   "more-binary-house-coresignal": {
-   "email": "privacy@coresignal.com",
+   "business": true,
+   "email": "",
    "name": "Binary House LLC (Coresignal)",
    "rights_url": "https://coresignal.com/privacy-rights/",
    "source": "reported, with evidence",
@@ -5169,6 +5367,17 @@
    "source": "reported, with evidence",
    "website": "https://www.bpost.be"
   },
+  "more-brekiadata-s-l": {
+   "business": true,
+   "email": "info@brekiadata.com",
+   "name": "Brekiadata, S.L.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.brekiadata.com/privacidad/empresas-y-profesionales/",
+   "source": "reported, with evidence",
+   "website": "https://www.brekiadata.com"
+  },
   "more-byndle": {
    "email": "post@byndle.no",
    "name": "Byndle",
@@ -5190,11 +5399,51 @@
    "website": "https://www.caci.co.uk"
   },
   "more-callapp-software": {
-   "email": "support@callapp.com",
+   "email": "",
    "name": "CallApp Software Ltd.",
    "rights_url": "https://callapp.com/how-to/unlist-phone-number",
    "source": "reported, with evidence",
    "website": "https://callapp.com"
+  },
+  "more-callersmart": {
+   "email": "",
+   "name": "CallerSmart",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.callersmart.com/data",
+   "source": "reported, with evidence",
+   "website": "https://www.callersmart.com"
+  },
+  "more-camerdata-s-a": {
+   "business": true,
+   "email": "informacion@camerdata.es",
+   "name": "Camerdata, S.A.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.camerdata.es/avisoLegal",
+   "source": "reported, with evidence",
+   "website": "https://www.camerdata.es"
   },
   "more-canada-pages": {
    "email": "info@canadapages.com",
@@ -5209,6 +5458,7 @@
   },
   "more-capaneo": {
    "email": "datenschutz@capaneo.de",
+   "language": "de",
    "name": "Capaneo GmbH",
    "only": [
     "eu"
@@ -5242,8 +5492,25 @@
    "name": "Classmates.com",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://help.classmates.com/hc/en-us/requests/new",
    "source": "reported, with evidence",
@@ -5280,6 +5547,16 @@
    "source": "reported, with evidence",
    "website": "https://www.cleverbigdata.com"
   },
+  "more-click-laboratories-click-labs-group": {
+   "email": "compliance@clicklabsgroup.com",
+   "name": "Click Laboratories Limited (Click Labs Group)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://clicklabsgroup.com/privacy-policy",
+   "source": "reported, with evidence",
+   "website": "https://clicklabsgroup.com"
+  },
   "more-clodura-ai": {
    "business": true,
    "email": "info@clodura.com",
@@ -5288,17 +5565,56 @@
    "source": "reported, with evidence",
    "website": "https://www.clodura.ai"
   },
+  "more-cohaga-ag": {
+   "business": true,
+   "email": "info@cohaga.ch",
+   "name": "cohaga AG",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "https://cohaga.ch/rechtliches/datenschutz/",
+   "source": "reported, with evidence",
+   "website": "https://cohaga.ch"
+  },
   "more-colorado-resident-directory": {
    "email": "",
    "name": "Colorado Resident Directory",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.coloradoresidentdirectory.com/opt-out",
    "source": "reported, with evidence",
    "website": "https://www.coloradoresidentdirectory.com"
+  },
+  "more-conexum-pty": {
+   "email": "consumeroptout@conexum.com.au",
+   "name": "Conexum Pty Ltd",
+   "only": [
+    "australia",
+    "new_zealand"
+   ],
+   "rights_url": "https://conexum.com.au/privacy/",
+   "source": "reported, with evidence",
+   "website": "https://conexum.com.au"
   },
   "more-contatus": {
    "email": "",
@@ -5309,6 +5625,16 @@
    "rights_url": "https://contatus.net.br/remover-dados",
    "source": "reported, with evidence",
    "website": "https://contatus.net.br"
+  },
+  "more-coregistros-s-l-u": {
+   "email": "dpo@coregistros.com",
+   "name": "Coregistros, S.L.U.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.coregistros.com/politica-de-privacidad/",
+   "source": "reported, with evidence",
+   "website": "https://www.coregistros.com"
   },
   "more-corpdata": {
    "business": true,
@@ -5331,17 +5657,54 @@
    "source": "reported, with evidence",
    "website": "https://www.cotality.com/au"
   },
+  "more-cotality-nz-corelogic-nz-formerly-corelogic": {
+   "email": "nz-privacy@cotality.com",
+   "name": "Cotality NZ (CoreLogic NZ Limited, formerly CoreLogic)",
+   "only": [
+    "new_zealand"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.cotality.com/nz"
+  },
   "more-courtrec-com": {
    "email": "support@courtrec.com",
    "name": "CourtRec.com",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.courtrec.com"
+  },
+  "more-creative-flow": {
+   "email": "compliance@creative-flow.co.uk",
+   "name": "Creative Flow Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.creative-flow.co.uk/privacy-policy/",
+   "source": "reported, with evidence",
+   "website": "https://www.creative-flow.co.uk"
   },
   "more-creditsafe-uk-trace": {
    "email": "help@creditsafeuk.com",
@@ -5358,12 +5721,39 @@
    "name": "CriminalRegistry.org",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://criminalregistry.org/remove.php",
    "source": "reported, with evidence",
    "website": "https://criminalregistry.org"
+  },
+  "more-d2-media-grp-uk-getyaoffers": {
+   "email": "compliance@d2mediagroup.co.uk",
+   "name": "D2 Media Grp Uk Ltd (GetYaOffers)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://getyaoffers.co.uk/privacy-policy.html",
+   "source": "reported, with evidence",
+   "website": "https://getyaoffers.co.uk"
   },
   "more-data-bubble-consultancy": {
    "email": "info@databubble.co.uk",
@@ -5385,6 +5775,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://datahq.co.uk"
+  },
+  "more-data-iq": {
+   "email": "privacy@data-iq.co.nz",
+   "name": "Data-IQ",
+   "only": [
+    "new_zealand"
+   ],
+   "rights_url": "https://data-iq.co.nz/privacy-policy/",
+   "source": "reported, with evidence",
+   "website": "https://data-iq.co.nz"
   },
   "more-data-locator-group-consumer-lifestyles-surveys-uk": {
    "email": "compliance@dlg.co.uk",
@@ -5426,6 +5826,26 @@
    "source": "reported, with evidence",
    "website": "https://dataondemand.co.uk"
   },
+  "more-data-partnership-tdp-agency": {
+   "email": "compliance@tdp.agency",
+   "name": "The Data Partnership Ltd (TDP Agency)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://tdp.agency/compliance/",
+   "source": "reported, with evidence",
+   "website": "https://tdp.agency"
+  },
+  "more-data-solutions-australia-pty": {
+   "email": "privacy@dsadata.com.au",
+   "name": "Data Solutions Australia Pty Limited",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://dsadata.com.au/privacy/",
+   "source": "reported, with evidence",
+   "website": "https://dsadata.com.au"
+  },
   "more-databroker": {
    "email": "compliance@data-broker.co.uk",
    "name": "Databroker Ltd",
@@ -5454,6 +5874,47 @@
    "source": "reported, with evidence",
    "website": "https://datagma.com"
   },
+  "more-dataleadsupply": {
+   "email": "support@dataleadsupply.com",
+   "name": "DataLeadSupply",
+   "only": [
+    "thailand"
+   ],
+   "rights_url": "https://dataleadsupply.com/en/remove-my-data/",
+   "source": "reported, with evidence",
+   "website": "https://dataleadsupply.com"
+  },
+  "more-datatrac": {
+   "email": "compliance@datatrac.co.uk",
+   "name": "Datatrac Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.datatrac.co.uk/privacy-policy",
+   "source": "reported, with evidence",
+   "website": "https://www.datatrac.co.uk"
+  },
+  "more-datavanta": {
+   "email": "",
+   "name": "Datavanta",
+   "only": [
+    "india"
+   ],
+   "rights_url": "https://datavanta.in/data-compliance",
+   "source": "reported, with evidence",
+   "website": "https://datavanta.in"
+  },
+  "more-dateas": {
+   "email": "",
+   "name": "Dateas",
+   "only": [
+    "argentina",
+    "paraguay"
+   ],
+   "rights_url": "https://www.dateas.com/es/baja_datos",
+   "source": "reported, with evidence",
+   "website": "https://www.dateas.com/es/servicios/buscar-personas"
+  },
   "more-dbs-datamarketing": {
    "email": "complianceteam@dbsdata.co.uk",
    "name": "DBS Datamarketing Ltd",
@@ -5464,8 +5925,19 @@
    "source": "reported, with evidence",
    "website": "https://dbsdata.co.uk"
   },
+  "more-dds-marketing-direct-data-squad": {
+   "email": "compliance@directdatasquad.com",
+   "name": "DDS Marketing Ltd (Direct Data Squad)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://directdatasquad.com/opt-out-page/",
+   "source": "reported, with evidence",
+   "website": "https://directdatasquad.com"
+  },
   "more-deutsche-post-direkt": {
    "email": "datenschutz@postdirekt.de",
+   "language": "de",
    "name": "Deutsche Post Direkt GmbH",
    "only": [
     "eu"
@@ -5494,6 +5966,16 @@
    "source": "reported, with evidence",
    "website": "https://www.dlhsa.co.za"
   },
+  "more-dm-data": {
+   "email": "compliance@dmdata.co.uk",
+   "name": "DM Data Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://www.dmdata.co.uk/consumer/",
+   "source": "reported, with evidence",
+   "website": "https://www.dmdata.co.uk"
+  },
   "more-dmsales": {
    "email": "iod@dmsales.com",
    "name": "DMSales",
@@ -5506,6 +5988,7 @@
   },
   "more-dpit": {
    "email": "auskunft@dp-it.at",
+   "language": "de",
    "name": "DPIT GmbH",
    "only": [
     "eu"
@@ -5519,12 +6002,39 @@
    "name": "Drunk Drivers (drunkdrivers.org)",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://drunkdrivers.org/remove-my-info/",
    "source": "reported, with evidence",
    "website": "https://drunkdrivers.org"
+  },
+  "more-dun-bradstreet-czech-republic-and-slovakia": {
+   "email": "gdpr.cz@dnb.com",
+   "name": "Dun & Bradstreet Czech Republic and Slovakia",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.dnb.com/cs-cz/proc-dnb/privacy/form.html",
+   "source": "reported, with evidence",
+   "website": "https://www.dnb.com/cs-cz/"
   },
   "more-dun-bradstreet-denmark": {
    "email": "",
@@ -5539,6 +6049,7 @@
   "more-dun-bradstreet-deutschland": {
    "business": true,
    "email": "datenschutz.de@dnb.com",
+   "language": "de",
    "name": "Dun & Bradstreet Deutschland GmbH",
    "only": [
     "eu"
@@ -5604,6 +6115,17 @@
    "source": "reported, with evidence",
    "website": "https://www.indirizzi.it"
   },
+  "more-emailmovers": {
+   "business": true,
+   "email": "compliance@emailmovers.com",
+   "name": "Emailmovers Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://emailmovers.com/privacy/",
+   "source": "reported, with evidence",
+   "website": "https://emailmovers.com"
+  },
   "more-epsilon-international-uk-abacus": {
    "email": "nomail@epsilon.com",
    "name": "Epsilon International UK Ltd (Abacus)",
@@ -5657,6 +6179,7 @@
   "more-fabian-wolf-data-services": {
    "business": true,
    "email": "datenschutz@adressbar.de",
+   "language": "de",
    "name": "Fabian Wolf – Data Services",
    "only": [
     "eu"
@@ -5678,8 +6201,25 @@
    "name": "FindMugshots",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.findmugshots.com/optout",
    "source": "reported, with evidence",
@@ -5688,6 +6228,7 @@
   "more-firmen-radar-ug-haftungsbeschr-nkt": {
    "business": true,
    "email": "datenschutz@firmen-radar.de",
+   "language": "de",
    "name": "Firmen-Radar UG (haftungsbeschränkt)",
    "only": [
     "eu"
@@ -5711,8 +6252,25 @@
    "name": "FloridaParcels.com",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://floridaparcels.com/redaction",
    "source": "reported, with evidence",
@@ -5738,6 +6296,18 @@
    "source": "reported, with evidence",
    "website": "https://www.foryouweb.it"
   },
+  "more-frescodata": {
+   "business": true,
+   "email": "legal@frescodata.com",
+   "name": "FrescoData LLC",
+   "only": [
+    "thailand",
+    "vietnam"
+   ],
+   "rights_url": "https://www.frescodata.com/privacy-policy/",
+   "source": "reported, with evidence",
+   "website": "https://www.frescodata.com"
+  },
   "more-gb-group-gbg": {
    "email": "privacy.rights@gbg.com",
    "name": "GB Group plc (GBG)",
@@ -5748,8 +6318,20 @@
    "source": "reported, with evidence",
    "website": "https://www.gbgplc.com"
   },
+  "more-gemini-direct-marketing-solutions": {
+   "email": "datenschutz@geminidirect.de",
+   "language": "de",
+   "name": "GEMINI DIRECT marketing solutions GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://geminidirect.de/datenschutz/",
+   "source": "reported, with evidence",
+   "website": "https://geminidirect.de"
+  },
   "more-geno-media-circle": {
    "email": "datenschutz@geno-media-circle.de",
+   "language": "de",
    "name": "Geno Media Circle GmbH",
    "only": [
     "eu"
@@ -5757,6 +6339,55 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.geno-media-circle.de"
+  },
+  "more-geomatic-a-s": {
+   "email": "legal@geomatic.dk",
+   "name": "Geomatic A/S",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.geomatic.dk/cookie-og-persondatapolitik",
+   "source": "reported, with evidence",
+   "website": "https://www.geomatic.dk"
+  },
+  "more-getya-marketing-management-fzco-datamembership": {
+   "email": "support@datamembership.com",
+   "name": "GetYa Marketing Management FZCO (DataMembership)",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://datamembership.com/privacy.php",
+   "source": "reported, with evidence",
+   "website": "https://datamembership.com"
+  },
+  "more-gladiknow": {
+   "email": "",
+   "name": "GladIKnow",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://gladiknow.com/opt-out",
+   "source": "reported, with evidence",
+   "website": "https://gladiknow.com"
   },
   "more-global-group-tda-germany": {
    "email": "",
@@ -5768,6 +6399,16 @@
    "source": "reported, with evidence",
    "website": "https://www.global-group.de"
   },
+  "more-globo-digital-s-l": {
+   "email": "info@globodigitalagency.com",
+   "name": "Globo Digital, S.L.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://globodigitalagency.com/politica-de-privacidad/",
+   "source": "reported, with evidence",
+   "website": "https://globodigitalagency.com"
+  },
   "more-habitatpresto": {
    "email": "dpo@habitatpresto.com",
    "name": "Habitatpresto",
@@ -5777,6 +6418,38 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.habitatpresto.com"
+  },
+  "more-hofstetter-partners-direct-ag": {
+   "email": "info@hofstetter-partners.ch",
+   "name": "Hofstetter Partners Direct AG",
+   "only": [
+    "switzerland"
+   ],
+   "rights_url": "https://www.hofstetter-partners.ch/datenschutzerklaerung/",
+   "source": "reported, with evidence",
+   "website": "https://www.hofstetter-partners.ch"
+  },
+  "more-iberinform-internacional-s-a-u": {
+   "business": true,
+   "email": "infoprotecciondatosiber@iberinform.es",
+   "name": "Iberinform Internacional, S.A.U.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.iberinform.es/gdpr",
+   "source": "reported, with evidence",
+   "website": "https://www.iberinform.es"
+  },
+  "more-id4me-pty": {
+   "email": "",
+   "name": "iD4me Pty Ltd",
+   "only": [
+    "australia",
+    "new_zealand"
+   ],
+   "rights_url": "https://admin.id4me.me/remove",
+   "source": "reported, with evidence",
+   "website": "https://id4me.me/"
   },
   "more-idaia-easyfichiers-cartegie": {
    "email": "dpo@idaia.group",
@@ -5788,6 +6461,17 @@
    "source": "reported, with evidence",
    "website": "https://www.easyfichiers.com"
   },
+  "more-india-biz-data": {
+   "business": true,
+   "email": "info@indiabizdata.com",
+   "name": "India Biz Data",
+   "only": [
+    "india"
+   ],
+   "rights_url": "https://www.indiabizdata.com/opt-out/",
+   "source": "reported, with evidence",
+   "website": "https://www.indiabizdata.com"
+  },
   "more-info": {
    "email": "service@company.info",
    "name": "Company.info",
@@ -5798,6 +6482,18 @@
    "source": "reported, with evidence",
    "website": "https://companyinfo.nl"
   },
+  "more-infoempresa-europa-s-l": {
+   "business": true,
+   "email": "privacy@infoempresa.com",
+   "name": "Infoempresa Europa, S.L.",
+   "only": [
+    "eu"
+   ],
+   "request_subject": "Protección de Datos",
+   "rights_url": "https://www.infoempresa.com/es-es/es/privacidad",
+   "source": "reported, with evidence",
+   "website": "https://www.infoempresa.com"
+  },
   "more-informa-d-b-s-a-u": {
    "email": "dpo@informa.es",
    "name": "INFORMA D&B, S.A.U.",
@@ -5807,6 +6503,40 @@
    "rights_url": "https://www.informa.es/textos-legales#privacidadbd",
    "source": "reported, with evidence",
    "website": "https://www.informa.es"
+  },
+  "more-infoservice-i-kalmar-ab": {
+   "email": "info@infoserviceab.se",
+   "name": "Infoservice i Kalmar AB",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://infoserviceab.se/data-policy/",
+   "source": "reported, with evidence",
+   "website": "https://infoserviceab.se"
+  },
+  "more-inside-lead": {
+   "email": "service@inside-lead.com",
+   "language": "de",
+   "name": "Inside Lead GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.inside-lead.com/",
+   "source": "reported, with evidence",
+   "website": "https://www.inside-lead.com"
+  },
+  "more-interfon-adress": {
+   "business": true,
+   "email": "datenschutzbeauftragter@interfon-adress.de",
+   "language": "de",
+   "name": "interfon adress GmbH",
+   "only": [
+    "eu",
+    "switzerland"
+   ],
+   "rights_url": "https://interfon-adress.de/datenschutzerklaerung-adressverlag/",
+   "source": "reported, with evidence",
+   "website": "https://interfon-adress.de"
   },
   "more-iper-direkte-as": {
    "email": "kildeservice@iper.no",
@@ -5853,8 +6583,25 @@
    "name": "judyrecords",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "",
    "source": "reported, with evidence",
@@ -5888,6 +6635,17 @@
    "source": "reported, with evidence",
    "website": "https://www.kaspr.io"
   },
+  "more-kerko": {
+   "business": true,
+   "email": "",
+   "name": "Kerko",
+   "only": [
+    "kosovo"
+   ],
+   "rights_url": "https://kerko.com/en/privacy",
+   "source": "reported, with evidence",
+   "website": "https://kerko.com/en"
+  },
   "more-kompass-international-sasu": {
    "business": true,
    "email": "dpo@kompass.com",
@@ -5906,6 +6664,29 @@
    "source": "reported, with evidence",
    "website": "https://www.laposte.fr"
   },
+  "more-latch-media": {
+   "email": "customer.services@latchmedia.co.uk",
+   "name": "Latch Media Ltd",
+   "only": [
+    "uk"
+   ],
+   "request_subject": "Information Request",
+   "rights_url": "https://latchmedia.co.uk/privacy",
+   "source": "reported, with evidence",
+   "website": "https://latchmedia.co.uk"
+  },
+  "more-latest-mailing-database": {
+   "email": "remove@latestdatabase.com",
+   "name": "Latest Mailing Database",
+   "only": [
+    "bhutan",
+    "thailand",
+    "vietnam"
+   ],
+   "rights_url": "https://www.latestdatabase.com/opt-out",
+   "source": "reported, with evidence",
+   "website": "https://www.latestdatabase.com"
+  },
   "more-lead-lists-jbcc-enterprises-pty": {
    "email": "suppressions@leadlists.com.au",
    "name": "Lead Lists (JBCC Enterprises Pty Ltd)",
@@ -5915,6 +6696,34 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.leadlists.com.au"
+  },
+  "more-leadit-online-nordic-ab": {
+   "email": "",
+   "name": "Leadit Online Nordic AB",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://leadit-online.se/kontakta-oss/",
+   "source": "reported, with evidence",
+   "website": "https://leadit-online.se"
+  },
+  "more-leadsblue-leadsblue-com": {
+   "email": "contact@leadsblue.com",
+   "name": "LeadsBlue (leadsblue.com)",
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://leadsblue.com"
+  },
+  "more-leadsetu": {
+   "business": true,
+   "email": "contact@leadsetu.io",
+   "name": "LeadSetu",
+   "only": [
+    "india"
+   ],
+   "rights_url": "https://leadsetu.io/remove-my-data",
+   "source": "reported, with evidence",
+   "website": "https://leadsetu.io"
   },
   "more-legendmarketing": {
    "email": "datenschutz@legendmarketing.ch",
@@ -5956,6 +6765,16 @@
    "source": "reported, with evidence",
    "website": "https://listsa.co.za"
   },
+  "more-live-data-solutions": {
+   "email": "dpo@livedata-solutions.com",
+   "name": "Live Data Solutions",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://www.livedata-solutions.com"
+  },
   "more-lloyd-james-media-resident": {
    "email": "compliance@lloydjames.com",
    "name": "Lloyd James Media Ltd (RESIDENT)",
@@ -5970,9 +6789,7 @@
    "email": "",
    "name": "Local Crime News (United Reporting)",
    "only": [
-    "california",
-    "new_jersey",
-    "us_other"
+    "california"
    ],
    "rights_url": "https://www.localcrimenews.com/welcome/faq",
    "source": "reported, with evidence",
@@ -6009,24 +6826,14 @@
    "website": "https://www.activeyou.co.uk"
   },
   "more-marknadsinformation-analys-mia-ab": {
-   "email": "dininfo.se@dnb.com",
+   "email": "",
    "name": "Marknadsinformation Analys MIA AB",
    "only": [
     "eu"
    ],
-   "rights_url": "",
+   "rights_url": "https://www.dnb.com/sv-se/varfor-dnb/dataskydd/personuppgifter/personuppgifter-mia.html",
    "source": "reported, with evidence",
    "website": "https://www.dnb.com/sv-se/"
-  },
-  "more-mdeg": {
-   "email": "compliance@mdeg.co.uk",
-   "name": "Mdeg Limited",
-   "only": [
-    "uk"
-   ],
-   "rights_url": "",
-   "source": "reported, with evidence",
-   "website": "https://mdeg.co.uk"
   },
   "more-media-gvp": {
    "email": "dpo@mediagvp.eu",
@@ -6040,6 +6847,7 @@
   },
   "more-media-information-systems-deutschland": {
    "email": "datenschutz@mismail.de",
+   "language": "de",
    "name": "Media Information Systems Deutschland GmbH",
    "only": [
     "eu"
@@ -6057,6 +6865,26 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.mediaposte.fr"
+  },
+  "more-meydis-s-l": {
+   "email": "dpo@meydis.com",
+   "name": "Meydis, S.L.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.meydis.com/politica-privacidad",
+   "source": "reported, with evidence",
+   "website": "https://www.meydis.com"
+  },
+  "more-miqado-baysync-solutions-s-l": {
+   "email": "dpo@miqado.com",
+   "name": "Miqado (Baysync Solutions S.L.)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.miqado.com/es/aviso-legal/",
+   "source": "reported, with evidence",
+   "website": "https://www.miqado.com"
   },
   "more-mkd-groupe": {
    "email": "dpo@mkdgroupe.com",
@@ -6083,8 +6911,25 @@
    "name": "Mugshots.org",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.mugshots.org/remove",
    "source": "reported, with evidence",
@@ -6111,7 +6956,7 @@
    "website": "https://myoffers.co.uk"
   },
   "more-n-f-o-software-development-me-app": {
-   "email": "help@me.app",
+   "email": "",
    "name": "N.F.O Software Development Ltd. (me.app)",
    "rights_url": "https://me.app/opt-out/",
    "source": "reported, with evidence",
@@ -6122,8 +6967,25 @@
    "name": "National Cellular Directory",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.nationalcellulardirectory.com/optout/",
    "source": "reported, with evidence",
@@ -6134,8 +6996,25 @@
    "name": "NKReeGer.com",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://nkreeger.com/page/privacy",
    "source": "reported, with evidence",
@@ -6157,8 +7036,25 @@
    "name": "Ohio Resident Database",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.ohioresidentdatabase.com/opt-out",
    "source": "reported, with evidence",
@@ -6189,8 +7085,25 @@
    "name": "OnPoint Data Strategy",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://onpointdatastrategy.com/opt-out/",
    "source": "reported, with evidence",
@@ -6201,8 +7114,25 @@
    "name": "OpenPeopleSearch",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://openpeoplesearch.com/Consumer",
    "source": "reported, with evidence",
@@ -6218,8 +7148,20 @@
    "source": "reported, with evidence",
    "website": "https://www.optimalkommunikation.se"
   },
+  "more-orthdirekt-listmanagement": {
+   "email": "datenschutz@spenderadressen.de",
+   "language": "de",
+   "name": "orthdirekt Listmanagement GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.spenderadressen.de/datenschutz.html",
+   "source": "reported, with evidence",
+   "website": "https://www.spenderadressen.de"
+  },
   "more-panadress-marketing-intelligence": {
    "email": "datenschutz@panadress.de",
+   "language": "de",
    "name": "panadress marketing intelligence GmbH",
    "only": [
     "eu"
@@ -6247,6 +7189,45 @@
    "rights_url": "https://www.peopletraceuk.com/RequestRecordRemoval.asp",
    "source": "reported, with evidence",
    "website": "https://www.peopletraceuk.com"
+  },
+  "more-person-lookup": {
+   "email": "",
+   "name": "Person Lookup",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://personlookup.com.au/removals",
+   "source": "reported, with evidence",
+   "website": "https://personlookup.com.au"
+  },
+  "more-phonelookup": {
+   "email": "",
+   "name": "PhoneLookup",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.phonelookup.com/opt",
+   "source": "reported, with evidence",
+   "website": "https://www.phonelookup.com"
   },
   "more-pmdsc": {
    "email": "compliance@pmdsc.co.uk",
@@ -6283,22 +7264,56 @@
    "name": "PropertyIQ",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.propertyiq.com"
   },
   "more-propertyrec": {
-   "email": "support@propertyrec.com",
+   "email": "",
    "name": "PropertyRec",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
-   "rights_url": "",
+   "rights_url": "https://dashboard.propertyrec.com/opt-out",
    "source": "reported, with evidence",
    "website": "https://www.propertyrec.com"
   },
@@ -6307,58 +7322,126 @@
    "name": "PropertyRecord",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.propertyrecord.com"
   },
   "more-propertyrecs": {
-   "email": "support@propertyrecs.com",
+   "email": "",
    "name": "PropertyRecs",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
-   "rights_url": "",
+   "rights_url": "https://dashboard.mypropertyrecs.com/opt-out",
    "source": "reported, with evidence",
    "website": "https://www.propertyrecs.com"
+  },
+  "more-publiactivos-comunicaci-n-y-marketing-s-l": {
+   "email": "derechosrgpd@publiactivos.com",
+   "name": "Publiactivos Comunicación y Marketing, S.L.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://publiactivos.com/politica-de-privacidad",
+   "source": "reported, with evidence",
+   "website": "https://publiactivos.com"
   },
   "more-publicrecords-info": {
    "email": "support@publicrecords.info",
    "name": "PublicRecords.info",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.publicrecords.info"
   },
   "more-publicrecords-us": {
-   "email": "",
+   "email": "support@publicrecords.us",
    "name": "PublicRecords.us",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
-   "rights_url": "https://www.publicrecords.us/",
+   "rights_url": "https://dashboard.mypublicrecords.us/opt-out",
    "source": "reported, with evidence",
    "website": "https://www.publicrecords.us"
-  },
-  "more-quadress": {
-   "email": "datenschutz@quadress.de",
-   "name": "QUADRESS GmbH",
-   "only": [
-    "eu"
-   ],
-   "rights_url": "https://www.quadress.de/daten-sperren.html",
-   "source": "reported, with evidence",
-   "website": "https://www.quadress.de"
   },
   "more-ramper-desenvolvimento-de-software-ltda": {
    "email": "privacidade@ramper.com.br",
@@ -6371,7 +7454,9 @@
    "website": "https://www.ramper.com.br"
   },
   "more-rb-information-services": {
+   "business": true,
    "email": "ruediger.birkenbach@rbinformationservices.de",
+   "language": "de",
    "name": "RB Information Services",
    "only": [
     "eu"
@@ -6385,20 +7470,65 @@
    "name": "RecentlyBooked.com",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://recentlybooked.com/mugshot-removal-policy",
    "source": "reported, with evidence",
    "website": "https://recentlybooked.com"
+  },
+  "more-recordowl": {
+   "business": true,
+   "email": "",
+   "name": "RecordOwl",
+   "only": [
+    "singapore"
+   ],
+   "rights_url": "https://recordowl.com/contact?topic=data",
+   "source": "reported, with evidence",
+   "website": "https://recordowl.com"
   },
   "more-reveal-phone-owner": {
    "email": "",
    "name": "Reveal Phone Owner",
    "only": [
     "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
     "new_jersey",
-    "us_other"
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
    ],
    "rights_url": "https://www.revealphoneowner.com/data-removal/",
    "source": "reported, with evidence",
@@ -6425,15 +7555,29 @@
    "source": "reported, with evidence",
    "website": "https://www.reversecanada.com"
   },
-  "more-reworld-media-unify-group": {
-   "email": "dpd@reworldmedia.com",
-   "name": "Reworld Media (Unify Group)",
+  "more-rexago-information": {
+   "business": true,
+   "email": "info@rexago.de",
+   "language": "de",
+   "name": "REXAGO Information GmbH",
    "only": [
-    "eu"
+    "eu",
+    "switzerland"
    ],
-   "rights_url": "",
+   "rights_url": "https://www.rexago.com/de/datenschutz/",
    "source": "reported, with evidence",
-   "website": "https://www.reworldmedia.com"
+   "website": "https://www.rexago.com"
+  },
+  "more-riesgo-online": {
+   "email": "info@riesgoonline.com",
+   "name": "Riesgo Online",
+   "only": [
+    "argentina"
+   ],
+   "request_subject": "DERECHO DE RECTIFICACIÓN, ACTUALIZACIÓN O SUPRESIÓN",
+   "rights_url": "https://riesgoonline.com/legal/",
+   "source": "reported, with evidence",
+   "website": "https://riesgoonline.com"
   },
   "more-sagacity-solutions-my-data-choices": {
    "email": "dpo@sagacitysolutions.co.uk",
@@ -6477,16 +7621,6 @@
    "source": "reported, with evidence",
    "website": "https://seawavemedia.com"
   },
-  "more-selectabase": {
-   "email": "admin@selectabase.co.uk",
-   "name": "Selectabase Limited",
-   "only": [
-    "uk"
-   ],
-   "rights_url": "https://www.selectabase.co.uk/data-protection/data-optout/",
-   "source": "reported, with evidence",
-   "website": "https://www.selectabase.co.uk"
-  },
   "more-selekt-markedsdata-as": {
    "email": "kildeservice@selekt.no",
    "name": "Selekt Markedsdata AS",
@@ -6496,6 +7630,26 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://selekt.no"
+  },
+  "more-serasa": {
+   "email": "",
+   "name": "Serasa",
+   "only": [
+    "brazil"
+   ],
+   "rights_url": "https://www.serasa.com.br/protecao-dados-pessoais/gerenciar-preferencias",
+   "source": "reported, with evidence",
+   "website": "https://www.serasa.com.br/"
+  },
+  "more-sfera-media-group-sfera-editores-espa-a-s-l-u": {
+   "email": "info@sfera.es",
+   "name": "Sfera Media Group (Sfera Editores España, S.L.U.)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://sfera.es/aviso-legal/",
+   "source": "reported, with evidence",
+   "website": "https://sfera.es"
   },
   "more-simunix-ukphonebook-com": {
    "email": "dpo@simunix.com",
@@ -6517,6 +7671,16 @@
    "source": "reported, with evidence",
    "website": "https://www.smrtr.com.au"
   },
+  "more-smspubli-commify-iberia-s-l": {
+   "email": "proteccion.datos@smspubli.com",
+   "name": "SMSpubli (Commify Iberia S.L.)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.smspubli.com/politica-privacidad/",
+   "source": "reported, with evidence",
+   "website": "https://www.smspubli.com"
+  },
   "more-soluciones-nodo-norte-s-l": {
    "email": "info@comprarbasesdedatos.com",
    "name": "Soluciones Nodo Norte, S.L.",
@@ -6535,8 +7699,20 @@
    "source": "reported, with evidence",
    "website": "https://sprouts.ai"
   },
+  "more-ss-base-albaly-group": {
+   "business": true,
+   "email": "corporate_sales@albaly.jp",
+   "name": "SS Base (Albaly Group Co., Ltd.)",
+   "only": [
+    "thailand"
+   ],
+   "rights_url": "https://ss-base.albaly.jp/data-deletion-request",
+   "source": "reported, with evidence",
+   "website": "https://ss-base.albaly.jp"
+  },
   "more-sterreichische-post-ag": {
    "email": "team-datenschutz@post.at",
+   "language": "de",
    "name": "Österreichische Post AG",
    "only": [
     "eu"
@@ -6544,6 +7720,16 @@
    "rights_url": "https://www.post.at/datenschutz",
    "source": "reported, with evidence",
    "website": "https://www.post.at"
+  },
+  "more-supereroi-ab-adressfakta-mailadresser-se": {
+   "email": "",
+   "name": "SUPEReROI AB (AdressFakta, Mailadresser.se)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://adressfakta.se/registerutdrag/",
+   "source": "reported, with evidence",
+   "website": "https://adressfakta.se"
   },
   "more-swisscom-directories-ag-localsearch": {
    "email": "dataprivacy@localsearch.ch",
@@ -6565,6 +7751,19 @@
    "source": "reported, with evidence",
    "website": "https://www.tagadamedia.com"
   },
+  "more-techsalerator": {
+   "email": "info@techsalerator.com",
+   "name": "Techsalerator",
+   "only": [
+    "bhutan",
+    "nepal",
+    "thailand",
+    "vietnam"
+   ],
+   "rights_url": "https://techsalerator.com/dont-sell-my-data",
+   "source": "reported, with evidence",
+   "website": "https://techsalerator.com"
+  },
   "more-teikoku-databank-tdb": {
    "email": "privacy@mail.tdb.co.jp",
    "name": "Teikoku Databank (TDB)",
@@ -6574,6 +7773,40 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.tdb.co.jp"
+  },
+  "more-thryv-australia-pty-thryv-data-formerly-sensis-data-solutions": {
+   "email": "thryvprivacy_au@thryv.com",
+   "name": "Thryv Australia Pty Ltd (Thryv Data, formerly Sensis Data Solutions)",
+   "only": [
+    "australia"
+   ],
+   "rights_url": "https://www.thryv.com/privacy/",
+   "source": "reported, with evidence",
+   "website": "https://www.sensisdata.com.au/"
+  },
+  "more-todosbiz": {
+   "business": true,
+   "email": "",
+   "name": "TodosBiz",
+   "only": [
+    "bahamas",
+    "barbados",
+    "belize",
+    "costa_rica",
+    "dominican_republic",
+    "el_salvador",
+    "guatemala",
+    "guyana",
+    "honduras",
+    "jamaica",
+    "nicaragua",
+    "panama",
+    "suriname",
+    "trinidad_tobago"
+   ],
+   "rights_url": "https://www.todosbiz.com/en/contact",
+   "source": "reported, with evidence",
+   "website": "https://www.todosbiz.com/en/"
   },
   "more-tr-sor-du-patrimoine": {
    "email": "rgpd@tresordupatrimoine.fr",
@@ -6601,6 +7834,57 @@
    "rights_url": "https://www.truecaller.com/unlisting",
    "source": "reported, with evidence",
    "website": "https://www.truecaller.com"
+  },
+  "more-truthviewer": {
+   "email": "",
+   "name": "TruthViewer",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.truthviewer.com/api/helper/optOutLight/search",
+   "source": "reported, with evidence",
+   "website": "https://www.truthviewer.com"
+  },
+  "more-tsmedia-telefonski-imenik-slovenije-tis": {
+   "email": "imenik@tsmedia.si",
+   "name": "TSmedia (Telefonski imenik Slovenije, TIS)",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://itis.siol.net/Page_LegalNotices.aspx",
+   "source": "reported, with evidence",
+   "website": "https://itis.siol.net/"
+  },
+  "more-tt-online-marketing": {
+   "email": "datenschutz@trusted-traffic.de",
+   "language": "de",
+   "name": "TT Online Marketing GmbH",
+   "only": [
+    "eu",
+    "switzerland"
+   ],
+   "rights_url": "https://trusted-traffic.de/datenschutz/",
+   "source": "reported, with evidence",
+   "website": "https://trusted-traffic.de"
   },
   "more-twentyci-data": {
    "email": "dataprotection@twentyci.co.uk",
@@ -6633,6 +7917,38 @@
    "source": "reported, with evidence",
    "website": "https://www.vainu.com"
   },
+  "more-veriform": {
+   "email": "info@veriform.co.uk",
+   "name": "Veriform Ltd",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://veriform.co.uk/privacy-policy.php",
+   "source": "reported, with evidence",
+   "website": "https://veriform.co.uk"
+  },
+  "more-vitalox-informationssysteme": {
+   "email": "datenschutz@vitalox.de",
+   "language": "de",
+   "name": "vitalox Informationssysteme GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.vitalox.de/datenschutz/",
+   "source": "reported, with evidence",
+   "website": "https://www.vitalox.de"
+  },
+  "more-vsg-direktwerbung": {
+   "email": "office@vsgdirekt.at",
+   "language": "de",
+   "name": "VSG Direktwerbung GmbH",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://www.vsgdirekt.at/datenschutz",
+   "source": "reported, with evidence",
+   "website": "https://www.vsgdirekt.at"
+  },
   "more-wave": {
    "email": "privacy@thewave.digital",
    "name": "The Wave",
@@ -6642,6 +7958,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.thewave.digital"
+  },
+  "more-we-breathe-media": {
+   "email": "compliance@webreathemedia.com",
+   "name": "We Breathe Media Limited",
+   "only": [
+    "uk"
+   ],
+   "rights_url": "https://webreathemedia.com/privacy-policy",
+   "source": "reported, with evidence",
+   "website": "https://webreathemedia.com"
   },
   "more-webrivage-bonjour-data": {
    "email": "dpo@webrivage.com",
@@ -6663,8 +7989,48 @@
    "source": "reported, with evidence",
    "website": "https://www.weendeal.com"
   },
+  "more-wellpack": {
+   "email": "contact_rgpd@wellpack.fr",
+   "name": "Wellpack",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://wellpack.fr"
+  },
+  "more-wyty": {
+   "email": "",
+   "name": "Wyty",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.wyty.com/remove/",
+   "source": "reported, with evidence",
+   "website": "https://www.wyty.com"
+  },
   "more-yasni": {
    "email": "datenschutz@yasni.de",
+   "language": "de",
    "name": "yasni GmbH",
    "only": [
     "eu"
@@ -6672,6 +8038,16 @@
    "rights_url": "",
    "source": "reported, with evidence",
    "website": "https://www.yasni.de"
+  },
+  "more-z99m-digital-consulting-s-l": {
+   "email": "privacidad@z99m.com",
+   "name": "Z99M Digital Consulting, S.L.",
+   "only": [
+    "eu"
+   ],
+   "rights_url": "https://z99m.com/politica-de-privacidad/",
+   "source": "reported, with evidence",
+   "website": "https://z99m.com"
   },
   "more-zecible-note-bleue-sas": {
    "email": "confidentialite@notebleue.com",
@@ -6689,6 +8065,37 @@
    "rights_url": "https://privacy.zeotap.com/optout/authentication",
    "source": "reported, with evidence",
    "website": "https://zeotap.com"
+  },
+  "more-zeotap-data": {
+   "email": "privacy@roq.ad",
+   "name": "Zeotap Data GmbH",
+   "only": [
+    "eu",
+    "uk"
+   ],
+   "rights_url": "",
+   "source": "reported, with evidence",
+   "website": "https://zeotapdata.net/"
+  },
+  "more-zinkdirect-s-l": {
+   "email": "masinfo@zinkdirect.com",
+   "name": "Zinkdirect, S.L.",
+   "only": [
+    "argentina",
+    "chile",
+    "eu",
+    "mexico"
+   ],
+   "rights_url": "https://zinkdirect.com/politica-de-privacidad/",
+   "source": "reported, with evidence",
+   "website": "https://zinkdirect.com"
+  },
+  "more-zlookup": {
+   "email": "",
+   "name": "ZLOOKUP",
+   "rights_url": "https://www.zlookup.com/opt_out",
+   "source": "reported, with evidence",
+   "website": "https://www.zlookup.com"
   },
   "or-data-00009": {
    "email": "privacy@crunchbase.com",
@@ -7323,6 +8730,7 @@
    "email": "optout@versium.com",
    "name": "VERSIUM ANALYTICS INC",
    "rights_url": "https://versium.com/ccpa-opt-out",
+   "same_as": "ca-1367",
    "source": "oregon registry",
    "website": "https://versium.com/ccpa-opt-out"
   },
@@ -8282,6 +9690,7 @@
    "email": "",
    "name": "MONEVO INC",
    "rights_url": "https://www.transunion.com/consumer-privacy",
+   "same_as": "ca-1316",
    "source": "oregon registry",
    "website": "https://www.transunion.com/consumer-privacy"
   },
@@ -9576,6 +10985,7 @@
    "email": "privacy@winrdata.com",
    "name": "WINR ALCHEMIST PTY LTD",
    "rights_url": "https://www.winrdata.com/privacy-policy-us/",
+   "same_as": "ca-1173",
    "source": "oregon registry",
    "website": "https://www.winrdata.com/privacy-policy-us/"
   },
@@ -9817,6 +11227,223 @@
    "same_as": "ca-1940",
    "source": "oregon registry",
    "website": "https://www.tracerfy.com/privacy-choices"
+  },
+  "tel-at-t": {
+   "email": "",
+   "name": "AT&T",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.att.com/cmp/ccpa/dnsatt",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.att.com"
+  },
+  "tel-bell": {
+   "email": "privacy@bell.ca",
+   "name": "Bell",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "request_subject": "Advertising IDs Opt-out",
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.bell.ca"
+  },
+  "tel-cricket-wireless": {
+   "email": "privacypolicy@cricketwireless.com",
+   "name": "Cricket Wireless",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.cricketwireless.com/cmp/ccpa/dnscricket",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.cricketwireless.com"
+  },
+  "tel-freedom-mobile": {
+   "email": "privacyofficer@freedommobile.ca",
+   "name": "Freedom Mobile",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.freedommobile.ca"
+  },
+  "tel-frontier": {
+   "email": "ftr-privacy@verizon.com",
+   "name": "Frontier",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://frontier.com"
+  },
+  "tel-koodo-mobile": {
+   "email": "privacy@koodomobile.com",
+   "name": "Koodo Mobile",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.koodomobile.com"
+  },
+  "tel-lucky-mobile": {
+   "email": "privacy@luckymobile.ca",
+   "name": "Lucky Mobile",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.luckymobile.ca"
+  },
+  "tel-public-mobile": {
+   "email": "privacy@publicmobile.ca",
+   "name": "Public Mobile",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.publicmobile.ca"
+  },
+  "tel-rogers": {
+   "email": "",
+   "name": "Rogers",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "https://www.rogers.com/forms/privacy-information-request-form",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.rogers.com"
+  },
+  "tel-sasktel": {
+   "email": "privacy.matters@sasktel.com",
+   "name": "SaskTel",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.sasktel.com"
+  },
+  "tel-telus": {
+   "email": "privacy@telus.com",
+   "name": "Telus",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.telus.com"
+  },
+  "tel-verizon": {
+   "email": "",
+   "export_url": "https://www.verizon.com/privacy/your-data",
+   "name": "Verizon",
+   "only": [
+    "california",
+    "colorado",
+    "connecticut",
+    "delaware",
+    "indiana",
+    "iowa",
+    "kentucky",
+    "maryland",
+    "minnesota",
+    "montana",
+    "nebraska",
+    "new_hampshire",
+    "new_jersey",
+    "oregon",
+    "rhode_island",
+    "tennessee",
+    "texas",
+    "us_other",
+    "utah",
+    "virginia"
+   ],
+   "rights_url": "https://www.verizon.com/about/privacy/privacy-inquiries",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.verizon.com"
+  },
+  "tel-virgin-plus": {
+   "email": "privacy@virginplus.ca",
+   "name": "Virgin Plus",
+   "only": [
+    "canada_other",
+    "quebec"
+   ],
+   "rights_url": "",
+   "source": "phone company, read on its own pages",
+   "website": "https://www.virginplus.ca"
   },
   "tx-20240001": {
    "email": "tgibson@healthwisedata.com",
@@ -11339,7 +12966,7 @@
    "email": "privacy@transunion.com",
    "name": "Monevo Inc",
    "rights_url": "https://www.transunion.com/consumer-privacy",
-   "same_as": "or-data-00275",
+   "same_as": "ca-1316",
    "source": "texas registry",
    "website": "www.transunion.com"
   },
@@ -12800,7 +14427,7 @@
    "email": "privacy@winrdata.com",
    "name": "WINR Alchemist Pty Ltd",
    "rights_url": "https://www.winrdata.com/privacy-policy-us/",
-   "same_as": "or-data-00467",
+   "same_as": "ca-1173",
    "source": "texas registry",
    "website": "https://www.winrdata.com/"
   },
@@ -13256,6 +14883,7 @@
    "email": "legal@dmsgroup.com",
    "name": "DMS Purchaser, LLC",
    "rights_url": "dmsunsub.io",
+   "same_as": "ca-1220",
    "source": "texas registry",
    "website": "digitalmediasolutions.com"
   },

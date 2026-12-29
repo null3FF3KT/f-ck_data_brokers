@@ -46,13 +46,14 @@ the pages of an invented person, so that trackers record false interests.
 
 | Area | Control |
 | --- | --- |
-| SMTP | `starttls()` with `ssl.create_default_context()` comes before `login()`. `smtplib` stops when the server offers no STARTTLS, so no downgrade to plain text occurs. The tool reads the password with `getpass` or from `FDB_SMTP_PASS` and never saves it. The HELO name is `localhost`, so the computer name stays private. |
-| IMAP | `IMAP4_SSL` with certificate checks. The tool selects each folder read-only and fetches with `BODY.PEEK`, so it marks no message as read. `inbound.reading_server` changes only a first label of `smtp`, so the password goes only to a host of the same company. |
+| SMTP | `starttls()` with `ssl.create_default_context()` comes before `login()`. `smtplib` stops when the server offers no STARTTLS, so no downgrade to plain text occurs. The tool reads the password with `getpass` or from `FDB_SMTP_PASS` and saves it only with explicit opt-in to the system password manager. The HELO name is `localhost`, so the computer name stays private. |
+| IMAP | `IMAP4_SSL` or mandatory STARTTLS with certificate and hostname checks before login. The tool selects each folder read-only and fetches with `BODY.PEEK`, so it marks no message as read. `inbound.reading_server` changes only the first label of `smtp`, so the password goes only to a host of the same company. |
+| Mail APIs | HTTPS requests go to fixed provider hosts. Redirects are rejected. Microsoft device sign-in and Google desktop sign-in use the person's own app registration. Google sign-in uses PKCE and a one-time state value on a loopback callback. Each session checks the mailbox address before access. Tokens stay in memory unless the person chooses to save a refresh token in the system password manager. |
 | Trust in replies | A bounce counts only when it carries the Message-ID of a sent letter, or comes from the person's provider or the broker's own domain. The top `Authentication-Results` line can mark a reply as forged (DMARC or SPF failure). `addresses.plain_domain` rejects look-alike domains. `replies.without_our_words` removes the quoted text of our own letters before classification. |
 | Requests to the network | `persona.PublicOnly` resolves the host, accepts only global IP addresses, and connects to the address that it checked. It also checks the host name when a proxy is in use. `formcheck.form_host_allowed` accepts only https, refuses `@` and `\` in a URL, and accepts only the broker's own domain or a known privacy form service. `formcheck.StayOnTheirSite` checks each redirect before the request goes out. |
 | Browser | The browser takes remote commands only on a pipe (`--remote-debugging-pipe`), so no other program can connect to a port. It uses its own profile folder (mode 0700), refuses downloads, and declines page dialogs. |
 | Output | `pages.py` passes every value through `html.escape`. `addresses.printable` removes control characters from text that the terminal shows. `EmailMessage` refuses a header that contains a new line. |
-| MCP | A broker that an assistant adds gets the `unseen` flag, and `fdb_send` does not send to it until the person confirms the address. An assistant cannot change `alias_domain`. One bad message gives an error and does not stop the server. |
+| MCP | A broker that an assistant adds gets the `unseen` flag, and `fdb_send` does not send to it until the person confirms the address. An assistant cannot change `alias_domain` or `own_domain`. One bad message gives an error and does not stop the server. |
 | Regular expressions | `replies.READ_LIMIT` limits the text that the rules read, and the comments name the issues where slow patterns were rewritten. |
 | CI | Actions are pinned to commit SHAs, and `persist-credentials: false` keeps the token out of the test jobs. The deploy key opens only in a second job that runs no code from the repository and uses `python3 -I`. |
 
@@ -145,7 +146,7 @@ the link on the forms page as not encrypted.
 When `FDB_HOME` names a folder that already exists, `storage.home` does not
 change its mode, by design. The state file has mode 0600 and the `outbox` and
 `personas` folders have mode 0700, so the exposure covers only `state.lock`
-and to files that the tool writes with the default umask directly in that
+and files that the tool writes with the default umask directly in that
 folder.
 
 ### 7. Information: a pasted reply has no sender check
