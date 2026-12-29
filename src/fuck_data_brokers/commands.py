@@ -542,6 +542,19 @@ def do_send(state: State, limit: int = 20) -> None:
     held = tracker.held(state)
     if held:
         print('\nNot sent: ' + ', '.join(sorted(set(held.values()))) + '. ' + tracker.HELD + '\n  ' + pages.write_send_page(state))
+    review_note(state)
+
+
+def review_note(state: State) -> None:
+    review = records.for_review(state)
+    if review:
+        print('\nHeld for you to read first: ' + ', '.join(review) + '. ' + tracker.REVIEW + '\n  ' + pages.write_send_page(state))
+
+
+def do_approve(state: State, refs: list[str]) -> None:
+    done = records.approve(state, refs)
+    print(('Approved, and sent with the next "send": ' + ', '.join(done)) if done else 'Nothing held under that reference.')
+    review_note(state)
 
 
 def send_menu(state: State) -> None:
@@ -614,6 +627,7 @@ def do_inbox(state: State) -> None:
         print('\nSet aside by an earlier run, for you to read in your mailbox:\n' + '\n'.join(state.pop('to_read')))
     if missing:
         print('\n' + inbound.MISSING_FOLDERS + ', '.join(missing))
+    review_note(state)
     if any(item['answer'] and item['answer'].get('to', True) for item in found):
         print('\nReview your answers here, then run "send".\n  ' + pages.write_send_page(state))
 

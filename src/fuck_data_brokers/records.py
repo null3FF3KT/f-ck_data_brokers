@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import secrets
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from . import clock, errors, laws, outbound, person, regions
@@ -50,6 +50,34 @@ def queue(state: State, profile: Profile, broker: Broker, ref: str, label: str, 
     draft = outbound.write_draft(person.for_broker(profile, broker), broker['email'], subject, body, ref, label)
     state.setdefault('mail', []).append({'ref': ref, 'label': label, 'subject': subject, 'body': body})
     return draft
+
+
+def hold(state: State, ref: str, label: str, why: str) -> None:
+    """Keep a written follow-up off the automatic send until the person has read the reply it answers (see
+    replies.doubts). It stays on the send page with the reason, and "approve" lets it go."""
+    for item in state.get('mail', []):
+        if item['ref'] == ref and item['label'] == label:
+            item['review'] = why
+
+
+def for_review(state: State) -> dict[str, str]:
+    """Follow-ups held for the person to read first: {REF:LABEL: why}."""
+    return {item['ref'] + ':' + item['label']: item['review'] for item in state.get('mail', []) if item.get('review') and item['ref'] in state['requests']}
+
+
+def approve(state: State, names: Sequence[str]) -> list[str]:
+    """Let held follow-ups go with the next send: REF for every one held under it, REF:LABEL for one, or "all"."""
+    done = []
+    for name in names:
+        ref, _, label = str(name).strip().partition(':')
+        for item in state.get('mail', []):
+            if item.get('review') and (ref == 'all' or item['ref'] == ref and label in ('', item['label'])):
+                item.pop('review')
+                request = state['requests'].get(item['ref'])
+                if request:
+                    log(request, mail_label(item['label']).capitalize() + ' approved to send.')
+                done.append(item['ref'] + ':' + item['label'])
+    return done
 
 
 def clear_mail(state: State, match: Callable[[dict[str, Any]], bool], sent: bool = True) -> list[str]:

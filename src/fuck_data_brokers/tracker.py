@@ -227,6 +227,10 @@ HELD = ('An assistant added these companies, so nobody has checked their address
         'Their letters are on your send page: look at each address and send it yourself, or run "add" with the same name and address to say you have seen it.')
 
 
+REVIEW = ('These answers are written but held, because the reply they answer may say something else. Read each reply, then run '
+          '"approve REF" to let one go with the next send, or "skip REF" to drop it and answer them yourself.')
+
+
 def held(state: State) -> dict[str, str]:
     """Mail waiting for a company an assistant added and the person has not seen: {reference: company}."""
     return {item['ref']: item['broker'] for item in records.unsent(state) if state['brokers'][state['requests'][item['ref']]['broker']].get('unseen')}
@@ -235,7 +239,8 @@ def held(state: State) -> dict[str, str]:
 def send_queue(state: State, limit: int, first_letters: bool = True, *, first_refs: Iterable[str] | None = None, scheduled: bool = False) -> list[dict[str, Any]]:
     """A reviewed batch is limited to those exact first letters, even when the set is empty."""
     blocked = held(state)
-    items = [item for item in records.unsent(state) if item['ref'] not in blocked and (first_letters or item['label'] != 'request')]
+    # A follow-up held for review waits for the person (records.hold), whoever sends: the send page shows it with the reason.
+    items = [item for item in records.unsent(state) if item['ref'] not in blocked and not item.get('review') and (first_letters or item['label'] != 'request')]
     # One the mail server refused goes last, so it never takes the place of one that was not tried.
     refused = lambda item: bool(state['requests'][item['ref']].get('send_refused'))
     items.sort(key=refused)
@@ -500,6 +505,10 @@ def routine(state: State, limit: int = 20, send: bool = False, read: bool = Fals
             done['waiting_to_send'] = len(records.unsent(state))
             if not allow_new and waiting_new:
                 done['notes'].append('New letters were not sent: run "send" once and answer the warning about companies that may not hold you yet.')
+    review = records.for_review(state)
+    if review:
+        done['held_for_review'] = review
+        done['notes'].append(str(len(review)) + ' answer' + 's' * (len(review) != 1) + ' held for you to read first: ' + ', '.join(review) + '. ' + REVIEW)
     return done
 
 

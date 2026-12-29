@@ -176,6 +176,8 @@ Run `send` by hand once first and answer the question it asks. Until then a sche
 
 It can read the replies too. `python fuck_data_brokers.py inbox`, or `auto --inbox`, signs in to your mailbox with the same app password, only looks, and acts only on mail from the broker's own domain that names your request. No app password? Paste each reply into `reply`. It reads your spam folder too, because brokers' replies land there. If a mail rule files their replies into a folder, set `FDB_IMAP_FOLDERS` to the folders to read, for example `INBOX,Brokers,Junk` (IMAP only). If the connection drops partway, mail it already read that needs your own look is kept: `status` lists it and the next `inbox` shows it.
 
+Some answers wait for you. When a reply says the last answer misread it ("we have not declined your request", "we did not ask for more details"), when one of its sentences reads another way than the whole (a demand beside "we found nothing"), or when a final notice would answer a reply that refuses nothing, the answer is still written but `send` and `auto --send` leave it alone. Your send page shows it with the reason. Read their reply, then run `approve REF` to let it go with the next send, or `skip REF` to drop it and answer them yourself.
+
 A broker that reports a successful opt-out may still hold your information. The request list shows **opted out, deletion unconfirmed** separately. That finishes an opt-out form like [OpenPeopleSearch’s](https://openpeoplesearch.com/Consumer). An email request for deletion still gets a reminder if the broker never confirms deletion.
 
 ## When a broker says "use our form"

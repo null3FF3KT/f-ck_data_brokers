@@ -464,6 +464,17 @@ NOT_ASKED += (r'|\b(?:(?:is|are|am) not (?:asking (?:you )?(?:for|to)|(?:request
               r'(?:(?!\b(?:but|other than|except|apart from|besides|beyond|unless|until)\b| - |[–—])[^.!?;,:])*')
 # A colon or a dash ends the denial as a comma does: "we do not require a notarized letter - please send a copy of your ID"
 # still asks for the ID.
+# "To be clear, we do not claim that our data is exempt from deletion obligations" denies a refusal. Read as one, a broker
+# got an answer to a refusal it never made, then a final notice. Set aside to the end of its sentence, "but" or a dash.
+NOT_CLAIMED = (r'\b(?:(?:do|does|did) not|don[\'’]?t|doesn[\'’]?t|didn[\'’]?t|never) (?:claim|say|state|suggest|mean|imply|assert|contend)\b'
+               r'(?:(?!\bbut\b| - |[–—])[^.!?;])*')
+# What a broker says when our last answer misread it: "we have not declined your request", "our response did not ask for
+# additional details", "we do not need an identity document", "this reply is not a denial". A reply that says so is
+# pushing back on what this tool wrote, so no answer to it goes out on its own (see doubts()).
+CONTRADICTS = (r'\b(?:have|has|had|did|do|does)(?: not|n[\'’]t) (?:declined?|refused?|denied|deny|rejected?)\b'
+               r'|\b(?:did|have|has|had)(?: not|n[\'’]t) (?:ask(?:ed)?|request(?:ed)?|require[d]?|demand(?:ed)?) (?:you )?(?:for )?(?:any |an? |your )?(?:additional|more|further|other|identity|id|photo|government|proof|documents?|information|details)\b'
+               r'|\b(?:do|does)(?: not|n[\'’]t) (?:need|require) (?:an? |any |your )?(?:identity|id\b|photo|government[- ]issued|proof of identity|documents?)'
+               r'|\b(?:is|was) (?:not|neither) (?:a|an)? ?(?:denial|refusal|rejection)\b')
 # "We will write once all actions have been completed" is not done; "after review, it has been deleted" still is.
 NOT_YET = r'\b(?:once|when|after|until|as soon as|if)\b[^,.!?;]*'
 # "We will be in touch if we need any additional information" is not a request for more details,
@@ -823,7 +834,7 @@ def short_answer(text: str, letter: str, company: str) -> str | None:
 def classify(text: str, learned: Sequence[Sequence[str]] = (), automatic: bool = False, *, letter: str = '', company: str = '') -> str:
     # A reply is read as it is shown, without a control character or a mark that turns letters around: a rule is taught
     # from the words on the screen, and it has to find them here.
-    flat = re.sub(NOT_ASKED, ' ', re.sub(NOT_NEEDED, ' ', ' '.join(addresses.printable(text).lower().split())))
+    flat = re.sub(NOT_CLAIMED, ' ', re.sub(NOT_ASKED, ' ', re.sub(NOT_NEEDED, ' ', ' '.join(addresses.printable(text).lower().split()))))
     said = {}
 
     def words_for(kind):  # the reply as a rule for this meaning reads it, or None where something in it rules the meaning out
@@ -1046,6 +1057,36 @@ def one_email_only(profile: Profile, theirs: str, original: str) -> list[str]:
     return given if searched else []
 
 
+# What a follow-up can answer, or what would make one wrong: a demand, a refusal, or an outcome.
+DECISIVE = set(templates.ANSWERS) | set(SETTLED) | {'suppressed'}
+
+
+def doubts(theirs: str, kind: str, label: str, learned: Sequence[Sequence[str]] = (), automatic: bool = False) -> list[str]:
+    """Why an answer about to be written for this reply should wait for the person to read the reply first; [] if
+    nothing does. An answer goes out in the person's name and tells the broker what it said. Said about something the
+    broker never said, it costs a second exchange and the broker's goodwill, and a final notice threatens a complaint.
+    So the answer is still written, but it is held off the automatic send until the person approves it, when:
+      - the reply says our last answer misread it ("we have not declined", "we did not ask for details");
+      - one of its sentences, read alone, says something else that decides the answer: another demand, a refusal, a
+        deletion or nothing held;
+      - it would trigger a final notice, which says "you have declined it again", for a reply that refuses nothing."""
+    flat = ' '.join(addresses.printable(theirs).lower().split())
+    found = []
+    pushback = re.search(CONTRADICTS, flat)
+    if pushback:
+        found.append('they say the last answer misread them ("' + pushback[0] + '")')
+    if label == 'final-notice' and kind != 'refused':
+        found.append('a final notice says they declined, and this reply reads as "' + kind + '", not a refusal')
+    others: dict[str, str] = {}
+    for sentence in re.split(r'(?<=[.!?])\s+', flat[:READ_LIMIT])[:200]:  # a long reply is read in full above; this is a second look
+        reading = classify(sentence, learned, automatic)
+        if reading in DECISIVE and reading != kind:
+            others.setdefault(reading, sentence)
+    for reading, sentence in others.items():
+        found.append('one sentence reads as "' + reading + '": "' + (sentence[:117] + '...' if len(sentence) > 120 else sentence) + '"')
+    return found
+
+
 def read_reply(state: State, ref: str | None, text: str, automatic: bool = False, sender: str = '') -> dict[str, Any]:
     """Record a broker's reply and say what to do. Returns the answer to send, if there is one. `sender` is the address it
     came from, given only when your mail provider vouched for it: the number in the reply then counts from that address later."""
@@ -1219,4 +1260,16 @@ def read_reply(state: State, ref: str | None, text: str, automatic: bool = False
             draft = records.queue(state, profile, broker, ref, 'answer-' + kind, subject, body) if broker.get('email') else ''
             result['answer'] = {'to': broker.get('email', ''), 'subject': subject, 'body': body, 'draft': draft, 'kind': kind}
             records.log(request, 'Answer written (' + kind + ').')
+    answer = result['answer']
+    if answer and answer['kind'] in DECISIVE | {'final_notice'}:
+        label = 'final-notice' if answer['kind'] == 'final_notice' else 'answer-' + answer['kind']
+        reasons = doubts(theirs, kind, label, state.get('learned', ()), automatic)
+        if reasons:
+            why = '; '.join(reasons)
+            answer['held'] = result['held'] = why
+            if answer.get('to'):
+                records.hold(state, ref, label, why)
+            records.log(request, records.mail_label(label).capitalize() + ' held for you to read first: ' + why + '.')
+            result['meaning'] += (' I wrote the answer but held it, because ' + why + '. Read their reply before it goes. If the answer fits, run "approve '
+                                  + ref + '" and "send" sends it; if not, run "skip ' + ref + '" and answer them yourself.')
     return result

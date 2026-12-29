@@ -247,6 +247,8 @@ def run_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
                **({'set_aside_earlier': state.pop('to_read'), 'about_those': 'An earlier run read these and changed nothing. Tell the person to find them in their mailbox.'} if state.get('to_read') else {})}
         if any(item['answer'] and item['answer'].get('to', True) for item in found):
             out.update(send_page=pages.write_send_page(state), next='Answers are written, not sent. Show them to the person and ask before fdb_send.')
+        if records.for_review(state):
+            out.update(held_for_review=records.for_review(state), about_held=tracker.REVIEW + ' Show the person each reply and ask before approving; never approve on your own.')
     elif name == 'fdb_send':
         if not os.environ.get('FDB_SMTP_PASS'):
             raise errors.Oops('Sending from here needs FDB_SMTP_PASS set to an app password, which only the person can create. Without it, give them the send page: ' + pages.write_send_page(state))
@@ -263,6 +265,8 @@ def run_tool(name: str, args: dict[str, Any]) -> dict[str, Any]:
                        about_refused='The mail server refused these, with the words shown. They are still queued and are tried again after the others on the next run.')
         if tracker.held(state):
             out.update(not_sent=sorted(set(tracker.held(state).values())), why=tracker.HELD, send_page=pages.write_send_page(state))
+        if records.for_review(state):
+            out.update(held_for_review=records.for_review(state), about_held=tracker.REVIEW + ' Show the person each reply and ask before approving; never approve on your own.', send_page=pages.write_send_page(state))
         if not allow_new and waiting_new:
             out.update(new_letters_held='New first letters were not sent until the person agrees.', warning=tracker.LETTERS_WARNING,
                        next='Ask the person whether to write to companies that may not hold them yet: ' + tracker.LETTERS_WARNING + ' If they agree, call fdb_send again with accept_warning "yes".')

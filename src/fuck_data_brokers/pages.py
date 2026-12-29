@@ -46,9 +46,12 @@ def write_send_page(state: State, batch: bool = False) -> str:
     follow_ups = [item['ref'] for item in items if item['label'] != 'request']
     for item in items:
         to, subject, body = item['to'], item['subject'], item['body']
+        # A follow-up held because the reply may say something else (records.hold): the reason first, before any button.
+        review = ('<p><strong>Held for you to read first:</strong> ' + e(item['review']) + '. Read their reply. If this answer fits, send it here or run '
+                  '<code>approve ' + e(item['ref']) + '</code>; if not, run <code>skip ' + e(item['ref']) + '</code>.</p>') if item.get('review') else ''
         if state.get('simplelogin'):
             cards.append('<section><h2>' + e(item['broker']) + ' <small>' + e(item['ref']) + '</small></h2>'
-                         '<p>Use <code>send</code> for SimpleLogin. Opening a draft manually sends directly to the broker.</p>'
+                         + review + '<p>Use <code>send</code> for SimpleLogin. Opening a draft manually sends directly to the broker.</p>'
                          '<p>' + e(subject) + '</p><pre>' + e(body) + '</pre></section>')
             continue
         link, paste = mail_link(to, subject, body)
@@ -59,7 +62,7 @@ def write_send_page(state: State, batch: bool = False) -> str:
         # Several emails for one request: REF:LABEL is what sent and skip take for this one.
         name = item['ref'] + (':' + item['label'] if follow_ups.count(item['ref']) > 1 and item['label'] != 'request' else '')
         cards.append('<section><h2>' + e(item['broker']) + ' <small>' + e(name) + '</small>' + kind + '</h2>'
-                     + own + '<p><a class="go" href="' + e(link) + '">Open in my mail app</a> '
+                     + review + own + '<p><a class="go" href="' + e(link) + '">Open in my mail app</a> '
                      '<a class="go" href="' + e(gmail_link(to, subject, body)) + '" target="_blank" rel="noopener">Open in Gmail</a></p>'
                      + ('<p><strong>This letter is too long for some mail apps to open in one go.</strong> If it opens empty, press Copy letter and paste it in.</p>' if paste else '') +
                      '<p>Or copy and paste: <button data-copy="' + e(to) + '">Copy address</button> <button data-copy="' + e(subject) + '">Copy subject</button> '
